@@ -1,0 +1,668 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "fc9b06bdb57d697304230120107bcf51",
+    "entities": [
+      {
+        "tableName": "ruta_ejecucion_local",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`localId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `remoteId` INTEGER, `rutasRemoteId` INTEGER, `microBusRemoteId` INTEGER, `fechaHoraInicioMillis` INTEGER, `fechaHoraFinMillis` INTEGER, `estadoEnCurso` INTEGER, `proximoPunto` TEXT, `tiempoAproxProximoPuntoMin` INTEGER, `puntoAnterior` TEXT, `synced` INTEGER NOT NULL, `softDeleted` INTEGER NOT NULL, `createdAtMillis` INTEGER NOT NULL, `updatedAtMillis` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "localId",
+            "columnName": "localId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "remoteId",
+            "columnName": "remoteId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "rutasRemoteId",
+            "columnName": "rutasRemoteId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "microBusRemoteId",
+            "columnName": "microBusRemoteId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "fechaHoraInicioMillis",
+            "columnName": "fechaHoraInicioMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "fechaHoraFinMillis",
+            "columnName": "fechaHoraFinMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "estadoEnCurso",
+            "columnName": "estadoEnCurso",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "proximoPunto",
+            "columnName": "proximoPunto",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tiempoAproxProximoPuntoMin",
+            "columnName": "tiempoAproxProximoPuntoMin",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "puntoAnterior",
+            "columnName": "puntoAnterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "synced",
+            "columnName": "synced",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "softDeleted",
+            "columnName": "softDeleted",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMillis",
+            "columnName": "createdAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMillis",
+            "columnName": "updatedAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "localId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_ruta_ejecucion_local_remoteId",
+            "unique": true,
+            "columnNames": [
+              "remoteId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_ruta_ejecucion_local_remoteId` ON `${TABLE_NAME}` (`remoteId`)"
+          },
+          {
+            "name": "index_ruta_ejecucion_local_rutasRemoteId",
+            "unique": false,
+            "columnNames": [
+              "rutasRemoteId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ruta_ejecucion_local_rutasRemoteId` ON `${TABLE_NAME}` (`rutasRemoteId`)"
+          },
+          {
+            "name": "index_ruta_ejecucion_local_microBusRemoteId",
+            "unique": false,
+            "columnNames": [
+              "microBusRemoteId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ruta_ejecucion_local_microBusRemoteId` ON `${TABLE_NAME}` (`microBusRemoteId`)"
+          },
+          {
+            "name": "index_ruta_ejecucion_local_estadoEnCurso",
+            "unique": false,
+            "columnNames": [
+              "estadoEnCurso"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ruta_ejecucion_local_estadoEnCurso` ON `${TABLE_NAME}` (`estadoEnCurso`)"
+          }
+        ]
+      },
+      {
+        "tableName": "registro_gps_local",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`localId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `remoteId` INTEGER, `microBusRemoteId` INTEGER NOT NULL, `ejecucionLocalId` INTEGER, `timestampMillis` INTEGER NOT NULL, `latitudText` TEXT, `longitudText` TEXT, `geomText` TEXT, `velocidadMS` REAL, `synced` INTEGER NOT NULL, `createdAtMillis` INTEGER NOT NULL, `updatedAtMillis` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "localId",
+            "columnName": "localId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "remoteId",
+            "columnName": "remoteId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "microBusRemoteId",
+            "columnName": "microBusRemoteId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ejecucionLocalId",
+            "columnName": "ejecucionLocalId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "timestampMillis",
+            "columnName": "timestampMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "latitudText",
+            "columnName": "latitudText",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "longitudText",
+            "columnName": "longitudText",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "geomText",
+            "columnName": "geomText",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "velocidadMS",
+            "columnName": "velocidadMS",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "synced",
+            "columnName": "synced",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMillis",
+            "columnName": "createdAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMillis",
+            "columnName": "updatedAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "localId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_registro_gps_local_remoteId",
+            "unique": true,
+            "columnNames": [
+              "remoteId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_registro_gps_local_remoteId` ON `${TABLE_NAME}` (`remoteId`)"
+          },
+          {
+            "name": "index_registro_gps_local_microBusRemoteId_timestampMillis",
+            "unique": false,
+            "columnNames": [
+              "microBusRemoteId",
+              "timestampMillis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_registro_gps_local_microBusRemoteId_timestampMillis` ON `${TABLE_NAME}` (`microBusRemoteId`, `timestampMillis`)"
+          },
+          {
+            "name": "index_registro_gps_local_ejecucionLocalId",
+            "unique": false,
+            "columnNames": [
+              "ejecucionLocalId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_registro_gps_local_ejecucionLocalId` ON `${TABLE_NAME}` (`ejecucionLocalId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "registro_llegada_local",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`localId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `remoteId` INTEGER, `puntoRutaRemoteId` INTEGER NOT NULL, `registroGpsRemoteId` INTEGER, `registroGpsLocalId` INTEGER, `estado` INTEGER, `horaLlegadaMillis` INTEGER, `latitudText` TEXT, `longitudText` TEXT, `ejecucionLocalId` INTEGER, `microBusRemoteId` INTEGER, `synced` INTEGER NOT NULL, `createdAtMillis` INTEGER NOT NULL, `updatedAtMillis` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "localId",
+            "columnName": "localId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "remoteId",
+            "columnName": "remoteId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "puntoRutaRemoteId",
+            "columnName": "puntoRutaRemoteId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "registroGpsRemoteId",
+            "columnName": "registroGpsRemoteId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "registroGpsLocalId",
+            "columnName": "registroGpsLocalId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "horaLlegadaMillis",
+            "columnName": "horaLlegadaMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "latitudText",
+            "columnName": "latitudText",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "longitudText",
+            "columnName": "longitudText",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ejecucionLocalId",
+            "columnName": "ejecucionLocalId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "microBusRemoteId",
+            "columnName": "microBusRemoteId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "synced",
+            "columnName": "synced",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMillis",
+            "columnName": "createdAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMillis",
+            "columnName": "updatedAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "localId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_registro_llegada_local_remoteId",
+            "unique": true,
+            "columnNames": [
+              "remoteId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_registro_llegada_local_remoteId` ON `${TABLE_NAME}` (`remoteId`)"
+          },
+          {
+            "name": "index_registro_llegada_local_puntoRutaRemoteId",
+            "unique": false,
+            "columnNames": [
+              "puntoRutaRemoteId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_registro_llegada_local_puntoRutaRemoteId` ON `${TABLE_NAME}` (`puntoRutaRemoteId`)"
+          },
+          {
+            "name": "index_registro_llegada_local_registroGpsRemoteId",
+            "unique": false,
+            "columnNames": [
+              "registroGpsRemoteId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_registro_llegada_local_registroGpsRemoteId` ON `${TABLE_NAME}` (`registroGpsRemoteId`)"
+          },
+          {
+            "name": "index_registro_llegada_local_ejecucionLocalId",
+            "unique": false,
+            "columnNames": [
+              "ejecucionLocalId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_registro_llegada_local_ejecucionLocalId` ON `${TABLE_NAME}` (`ejecucionLocalId`)"
+          },
+          {
+            "name": "index_registro_llegada_local_microBusRemoteId",
+            "unique": false,
+            "columnNames": [
+              "microBusRemoteId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_registro_llegada_local_microBusRemoteId` ON `${TABLE_NAME}` (`microBusRemoteId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "ruta_plantilla_cache",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rutaRemoteId` INTEGER NOT NULL, `nombreRuta` TEXT, `geom` TEXT, `geomIda` TEXT, `geomVuelta` TEXT, `tiempoEstimadoTotalMin` INTEGER, `puntos` TEXT NOT NULL, `updatedAtMillis` INTEGER NOT NULL, PRIMARY KEY(`rutaRemoteId`))",
+        "fields": [
+          {
+            "fieldPath": "rutaRemoteId",
+            "columnName": "rutaRemoteId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombreRuta",
+            "columnName": "nombreRuta",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "geom",
+            "columnName": "geom",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "geomIda",
+            "columnName": "geomIda",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "geomVuelta",
+            "columnName": "geomVuelta",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tiempoEstimadoTotalMin",
+            "columnName": "tiempoEstimadoTotalMin",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "puntos",
+            "columnName": "puntos",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMillis",
+            "columnName": "updatedAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "rutaRemoteId"
+          ]
+        }
+      },
+      {
+        "tableName": "wallet_local",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`walletId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `balanceCents` INTEGER NOT NULL, `updatedAtMillis` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "walletId",
+            "columnName": "walletId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "balanceCents",
+            "columnName": "balanceCents",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMillis",
+            "columnName": "updatedAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "walletId"
+          ]
+        }
+      },
+      {
+        "tableName": "wallet_tx_local",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`txId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `walletId` INTEGER NOT NULL, `remoteId` INTEGER, `montoCents` INTEGER NOT NULL, `tipo` TEXT NOT NULL, `origen` TEXT NOT NULL, `estado` TEXT NOT NULL, `referenciaExt` TEXT, `fechaMillis` INTEGER NOT NULL, `synced` INTEGER NOT NULL, `createdAtMillis` INTEGER NOT NULL, `updatedAtMillis` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "txId",
+            "columnName": "txId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "walletId",
+            "columnName": "walletId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "remoteId",
+            "columnName": "remoteId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "montoCents",
+            "columnName": "montoCents",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "origen",
+            "columnName": "origen",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "referenciaExt",
+            "columnName": "referenciaExt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fechaMillis",
+            "columnName": "fechaMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "synced",
+            "columnName": "synced",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMillis",
+            "columnName": "createdAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMillis",
+            "columnName": "updatedAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "txId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_wallet_tx_local_walletId",
+            "unique": false,
+            "columnNames": [
+              "walletId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_wallet_tx_local_walletId` ON `${TABLE_NAME}` (`walletId`)"
+          },
+          {
+            "name": "index_wallet_tx_local_remoteId",
+            "unique": true,
+            "columnNames": [
+              "remoteId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_wallet_tx_local_remoteId` ON `${TABLE_NAME}` (`remoteId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "sync_outbox",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `table` TEXT NOT NULL, `operation` TEXT NOT NULL, `payloadJson` TEXT NOT NULL, `processed` INTEGER NOT NULL, `retries` INTEGER NOT NULL, `createdAtMillis` INTEGER NOT NULL, `updatedAtMillis` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "table",
+            "columnName": "table",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "operation",
+            "columnName": "operation",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payloadJson",
+            "columnName": "payloadJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "processed",
+            "columnName": "processed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "retries",
+            "columnName": "retries",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMillis",
+            "columnName": "createdAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMillis",
+            "columnName": "updatedAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_sync_outbox_processed_createdAtMillis",
+            "unique": false,
+            "columnNames": [
+              "processed",
+              "createdAtMillis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sync_outbox_processed_createdAtMillis` ON `${TABLE_NAME}` (`processed`, `createdAtMillis`)"
+          }
+        ]
+      },
+      {
+        "tableName": "sync_metadata",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`meta_key` TEXT NOT NULL, `value` TEXT, `updatedAtMillis` INTEGER NOT NULL, PRIMARY KEY(`meta_key`))",
+        "fields": [
+          {
+            "fieldPath": "metaKey",
+            "columnName": "meta_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAtMillis",
+            "columnName": "updatedAtMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "meta_key"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fc9b06bdb57d697304230120107bcf51')"
+    ]
+  }
+}

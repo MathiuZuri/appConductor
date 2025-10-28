@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ===== Permisos base / red ===== -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- ===== Ubicación (FG y BG) ===== -->
+    <!-- Con FINE, COARSE viene implícito en runtime. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Background en Android 10+ (API 29). Ignorado en versiones menores. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_BACKGROUND_LOCATION"
+        tools:targetApi="29" />
+
+    <!-- ===== Notificaciones (Android 13+) ===== -->
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS"
+        tools:targetApi="33" />
+
+    <!-- ===== Foreground Service ===== -->
+    <!-- Permiso general + tipos específicos (Android 14+) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_LOCATION"
+        tools:targetApi="34" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"
+        tools:targetApi="34" />
+
+    <!-- ===== Bluetooth (BLE) ===== -->
+    <!-- En Android 12L/13/14 (API 31+), permisos runtime: -->
+    <!-- NEVER_FOR_LOCATION si NO infieres ubicación a partir de BLE. Quita el flag si sí la infieres. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="31" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_CONNECT"
+        tools:targetApi="31" />
+    <!-- Si anuncias (advertising) BLE: -->
+    <!-- <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" tools:targetApi="31" /> -->
+
+    <!-- Compatibilidad para <31 (no son runtime; el escaneo requiere ubicación): -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+
+    <!-- Opcional, WorkManager puede levantar wakelock -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Para reprogramar workers al reiniciar -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- ===== Features (optimiza Play Store) ===== -->
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+
+    <application
+        android:name=".App"
+    android:allowBackup="true"
+    android:dataExtractionRules="@xml/data_extraction_rules"
+    android:fullBackupContent="@xml/backup_rules"
+    android:icon="@mipmap/ic_launcher"
+    android:label="@string/app_name"
+    android:roundIcon="@mipmap/ic_launcher_round"
+    android:supportsRtl="true"
+    android:theme="@style/Theme.Appconductor">
+
+    <!-- Activity principal (Compose) -->
+    <activity
+        android:name=".MainActivity"
+        android:exported="true"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Appconductor">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+    </activity>
+
+    <!-- ===== Foreground Service de tracking ===== -->
+    <service
+        android:name=".core.tracking.TrackingForegroundService"
+        android:exported="false"
+        android:foregroundServiceType="location|connectedDevice" />
+
+    <!-- ===== Receivers ===== -->
+    <!-- Reprograma workers tras reinicio -->
+    <receiver
+        android:name=".receiver.BootCompletedReceiver"
+        android:exported="false">
+        <intent-filter>
+            <action android:name="android.intent.action.BOOT_COMPLETED" />
+        </intent-filter>
+    </receiver>
+
+    <!-- Conectividad: en Android modernos este broadcast en manifest está limitado;
+         puedes complementar con NetworkCallback en runtime. -->
+    <receiver
+        android:name=".receiver.ConnectivityChangeReceiver"
+        android:exported="false"
+        tools:ignore="BatteryLife">
+        <intent-filter>
+            <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+        </intent-filter>
+    </receiver>
+
+    <!-- ===== FileProvider para compartir CSV / exportaciones ===== -->
+    <provider
+        android:name="androidx.core.content.FileProvider"
+        android:authorities="${applicationId}.fileprovider"
+        android:exported="false"
+        android:grantUriPermissions="true">
+        <meta-data
+            android:name="android.support.FILE_PROVIDER_PATHS"
+            android:resource="@xml/paths" />
+    </provider>
+
+</application>
+
+    </manifest>

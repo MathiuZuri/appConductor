@@ -1,0 +1,4 @@
+<!-- res/xml/paths.xml -->
+<paths>
+    <cache-path name="cache" path="." />
+</paths>
